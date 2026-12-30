@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compagnie X — Plateforme Projets STEP (Malartic, Québec)</title>
+<link rel="icon" href="data:,">
+<title>Compagnie X - Plateforme Projets STEP (Malartic, Québec)</title>
 <style>
   :root {
     --navy: #0B2545;
@@ -29696,7 +29697,8 @@ function loadState() {
 }
 /* Synchronisation avec la passerelle (source de vérité de l'API : muse-bridge/data/state.json).
    Active uniquement quand la plateforme est ouverte via http(s) depuis la passerelle. */
-const BRIDGE_ORIGIN = (location.protocol === 'http:' || location.protocol === 'https:') ? location.origin : '';
+const STATIC_HOST = /github\.io$/i.test(location.hostname) || /github\.pages$/i.test(location.hostname);
+const BRIDGE_ORIGIN = (!STATIC_HOST && (location.protocol === 'http:' || location.protocol === 'https:')) ? location.origin : '';
 let bridgeSync = false;
 let bridgeSaveTimer = null;
 function saveState() {
